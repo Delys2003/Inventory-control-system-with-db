@@ -26,7 +26,7 @@ public class StockBatch {
 	@Enumerated(EnumType.STRING)
 	private Status status;
 	
-	@Column(nullable = false , name = "product_id")
+	@JoinColumn(nullable = false , name = "product_id")
 	@ManyToOne(optional= false)
 	private Product product;
 

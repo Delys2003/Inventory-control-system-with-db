@@ -7,12 +7,12 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long categoryId;
 	
-	private String CategoryName;
+	private String categoryName;
 
 	public Category(Long categoryId, String categoryName) {
 		super();
 		this.categoryId = categoryId;
-		CategoryName = categoryName;
+		this.categoryName = categoryName;
 	}
 	public Category() {
 		
@@ -24,10 +24,10 @@ public class Category {
 		this.categoryId = categoryId;
 	}
 	public String getCategoryName() {
-		return CategoryName;
+		return categoryName;
 	}
 	public void setCategoryName(String categoryName) {
-		CategoryName = categoryName;
+		this.categoryName = categoryName;
 	}
 	
 }

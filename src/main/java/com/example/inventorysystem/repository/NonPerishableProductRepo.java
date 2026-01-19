@@ -6,6 +6,6 @@ import com.example.inventorysystem.model.NonPerishableProduct;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface NonPerishableProductRepo extends JpaRepository<Long, NonPerishableProduct> {
+public interface NonPerishableProductRepo extends JpaRepository<NonPerishableProduct,Long> {
 
 }

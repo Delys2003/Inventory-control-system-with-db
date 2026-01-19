@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.example.inventorysystem.model.StockBatch;
 
 @Repository
-public interface StockBatchRepo extends JpaRepository<Long, StockBatch>{
+public interface StockBatchRepo extends JpaRepository<StockBatch,Long>{
 
 }
