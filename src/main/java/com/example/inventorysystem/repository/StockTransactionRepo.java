@@ -1,12 +1,14 @@
 package com.example.inventorysystem.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
 import com.example.inventorysystem.model.StockTransaction;
 
+public interface StockTransactionRepo
+        extends JpaRepository<StockTransaction, Long> {
 
-@Repository
-public interface StockTransactionRepo extends JpaRepository<StockTransaction,Long>{
-
+    // 👇 ADD THIS METHOD
+    List<StockTransaction> findByProduct_ProductId(Long productId);
 }

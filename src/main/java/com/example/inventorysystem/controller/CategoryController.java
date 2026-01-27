@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -41,5 +42,11 @@ public void deleteCategory(@PathVariable Long id) {
 	categoryService.deleteCategory(id);
 }
 
+
+@PatchMapping("/categoryupdate/{id}")
+public Category updateCategory(@PathVariable Long id, @RequestBody Category category ) {
+	return categoryService.updateCategory(id,category);
+
+}
 
 }

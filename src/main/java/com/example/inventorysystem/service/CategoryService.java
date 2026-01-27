@@ -10,6 +10,6 @@ public interface CategoryService {
 	public Category getCategory(Long id);
 	public List<Category> listCategory();
 	public void deleteCategory(Long id);
-	
+	public Category updateCategory(Long id, Category category);
 
 }

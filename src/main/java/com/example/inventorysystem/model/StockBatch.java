@@ -13,8 +13,8 @@ public class StockBatch {
 	@GeneratedValue(strategy= GenerationType.IDENTITY)
 	private Long id;
 	
-	@Column(nullable = false)
-	private LocalDate manufactureDate;
+	@Column(nullable = false,name = "manufacture_date")
+	private LocalDate receivedDate;
 	
 	@Column(nullable = true)
 	private LocalDate expiryDate;
@@ -30,17 +30,27 @@ public class StockBatch {
 	@ManyToOne(optional= false)
 	private Product product;
 
-	public StockBatch(Long id, LocalDate manufactureDate, LocalDate expiryDate, double quantity, Status status,
+	
+	
+	public StockBatch(Long id, LocalDate receivedDate, LocalDate expiryDate, double quantity, Status status,
 			Product product) {
 		super();
 		this.id = id;
-		this.manufactureDate = manufactureDate;
+		this.receivedDate = receivedDate;
 		this.expiryDate = expiryDate;
 		this.quantity = quantity;
 		this.status = status;
 		this.product = product;
 	}
-	
+
+	public LocalDate getReceivedDate() {
+		return receivedDate;
+	}
+
+	public void setReceivedDate(LocalDate receivedDate) {
+		this.receivedDate = receivedDate;
+	}
+
 	public StockBatch() {
 		
 	}
@@ -53,13 +63,7 @@ public class StockBatch {
 		this.id = id;
 	}
 
-	public LocalDate getManufactureDate() {
-		return manufactureDate;
-	}
 
-	public void setManufactureDate(LocalDate manufactureDate) {
-		this.manufactureDate = manufactureDate;
-	}
 
 	public LocalDate getExpiryDate() {
 		return expiryDate;
