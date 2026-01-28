@@ -145,6 +145,9 @@ public class StockBatchServiceImpl implements StockBatchService {
             double totalStock =
                     stockBatchRepo.sumActiveStock(product.getProductId());
 
+            // 👇 attach current available quantity
+            product.setCurrentQuantity(totalStock);
+
             if (totalStock <= product.getReorderLevel()) {
                 alertList.add(product);
             }

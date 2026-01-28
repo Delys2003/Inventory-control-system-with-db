@@ -38,6 +38,17 @@ public class Product {
 	@JoinColumn(name ="brand_id")
 	private Brand brand;
 	
+	@Transient
+	private double currentQuantity;
+
+	public double getCurrentQuantity() {
+	    return currentQuantity;
+	}
+
+	public void setCurrentQuantity(double currentQuantity) {
+	    this.currentQuantity = currentQuantity;
+	}
+	
 	
 	public Product () {
 		
